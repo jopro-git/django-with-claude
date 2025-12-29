@@ -1,0 +1,19 @@
+*.pyc
+__pycache__/
+venv/
+.env
+db.sqlite3
+staticfiles/
+*.log
+.DS_Store
+
+# Ignore everything in home directory except project files
+/*
+!myproject/
+!core/
+!manage.py
+!requirements.txt
+!Procfile
+!runtime.txt
+!.env.example
+!.gitignore
