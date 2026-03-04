@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Blog{% endblock %}</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Georgia, serif; color: #222; background: #fafafa; line-height: 1.7; }
+        a { color: #0066cc; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        header {
+            border-bottom: 1px solid #ddd;
+            padding: 1.5rem 0;
+            margin-bottom: 2.5rem;
+            background: #fff;
+        }
+        header .inner { max-width: 720px; margin: 0 auto; padding: 0 1.5rem; }
+        header h1 { font-size: 1.6rem; }
+        header h1 a { color: #222; }
+
+        main { max-width: 720px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+
+        footer {
+            border-top: 1px solid #ddd;
+            padding: 1.5rem 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #888;
+            background: #fff;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="inner">
+            <h1><a href="{% url 'core:post_list' %}">My Blog</a></h1>
+        </div>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <p>&copy; {% now "Y" %} My Blog</p>
+    </footer>
+</body>
+</html>

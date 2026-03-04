@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}My Blog{% endblock %}
+
+{% block content %}
+    {% if posts %}
+        {% for post in posts %}
+        <article style="margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px solid #eee;">
+            <h2 style="font-size: 1.5rem; margin-bottom: 0.25rem;">
+                <a href="{% url 'core:post_detail' post.slug %}">{{ post.title }}</a>
+            </h2>
+            <p style="font-size: 0.85rem; color: #888; margin-bottom: 1rem;">
+                By {{ post.author.get_full_name|default:post.author.username }}
+                &mdash; {{ post.published|date:"F j, Y" }}
+            </p>
+            <p>{{ post.body|truncatewords:50 }}</p>
+            <p style="margin-top: 1rem;">
+                <a href="{% url 'core:post_detail' post.slug %}">Read more &rarr;</a>
+            </p>
+        </article>
+        {% endfor %}
+    {% else %}
+        <p>No posts yet. Check back soon.</p>
+    {% endif %}
+{% endblock %}
