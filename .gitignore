@@ -17,3 +17,4 @@ staticfiles/
 !runtime.txt
 !.env.example
 !.gitignore
+!research.md
